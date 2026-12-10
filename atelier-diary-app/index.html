@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>아뜰리에 다이어리</title>
+<meta name="description" content="매일을 색으로 기록하는 다이어리" />
+
+<link rel="manifest" href="./manifest.json" />
+<meta name="theme-color" content="#0B1526" />
+<link rel="icon" href="./icon-192.png" />
+<link rel="apple-touch-icon" href="./icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="아뜰리에" />
+<meta name="mobile-web-app-capable" content="yes" />
+
+<style>
+  html, body { margin: 0; padding: 0; background: #0B1526; }
+  #root { min-height: 100vh; }
+  #boot-fallback {
+    position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: #B9C3DE; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13px;
+    text-align: center; padding: 24px; gap: 10px; line-height: 1.6;
+  }
+  #boot-fallback .err { display: none; max-width: 340px; }
+  #boot-fallback .err a { color: #F2C94C; }
+</style>
+</head>
+<body>
+  <div id="root">
+    <div id="boot-fallback">
+      <div>불러오는 중…</div>
+      <div class="err" id="boot-error">
+        앱을 불러오지 못했어요. 인터넷 연결을 확인하거나 광고 차단 확장 프로그램을 잠시 꺼본 뒤
+        새로고침 해주세요.<br/>
+        (React를 <a href="https://unpkg.com" target="_blank" rel="noopener">unpkg.com</a>에서 불러오는 중 문제가 발생했습니다.)
+      </div>
+    </div>
+  </div>
+
+  <!-- React 18 (CDN, UMD build) — app.js below is plain JS (precompiled from JSX), no in-browser Babel needed -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+
+  <script>
+    // If React failed to load (network blocked, ad-blocker, offline on first visit), show a clear message
+    // instead of hanging on "불러오는 중..." forever.
+    window.addEventListener("load", function () {
+      setTimeout(function () {
+        if (typeof React === "undefined" || typeof ReactDOM === "undefined") {
+          var err = document.getElementById("boot-error");
+          if (err) err.style.display = "block";
+        }
+      }, 4000);
+    });
+  </script>
+
+  <script src="./app.js"></script>
+
+  <script>
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./service-worker.js").catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
